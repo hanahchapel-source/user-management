@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <input type="text" name="username" id="username">
+    <input type="password" name="password" id="password">
+    <button type="submit" onclick="register()">Register</button>
+</body>
+</html>
+
+<script>
+
+
+
+    function register(){
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+        fetch('/users/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username, password })
+        })        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("register success");
+                document.location.href = "login";
+            } else {
+                alert('register failed: ' + data.message);
+            }
+        });
+    
+    }
+</script>

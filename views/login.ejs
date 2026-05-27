@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        form{
+            display: flex;
+            flex-direction: column;
+            border-radius: 15px;
+            border: 1px;
+            gap: 2px;
+            background-color: white;
+            padding-bottom: 20px;
+            padding: 20px;
+            width: 40%;
+        }
+        label{
+            margin-top: 20px;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: aliceblue;
+        }
+        button{
+            margin-top: 5px;
+            height: 30px;
+            border: 0px;
+            border-radius: 5px;
+        }
+
+        input{
+            height: 30px;
+            border: 0px;
+            border-radius: 5px;
+            width: 400;
+            background-color: azure;
+            padding: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" placeholder="username" required>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" placeholder="*******" required>
+       
+        <button type="submit" onclick="processLogin()">Login</button>
+    </form>
+</body>
+</html>
+
+<script>
+    // Add any necessary JavaScript here
+    function processLogin() {
+       let username = document.getElementById('username').value;
+       let password = document.getElementById('password').value;
+
+       try{
+        fetch('/users/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username, password })
+        })        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Login successful!');
+                localStorage.setItem('mytoken', data.token); // Store the token in localStorage
+                // Redirect to the home page or dashboard with the token
+                window.location.href = '/users/dashboard'; // Redirect to home page   
+
+
+            } else {
+                alert('Login failed: ' + data.message);
+            }
+        })      .catch(error => {
+            console.error('Error:', error);
+           
+        });
+         } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred during login.');
+        }
+    }
+
+</script>
